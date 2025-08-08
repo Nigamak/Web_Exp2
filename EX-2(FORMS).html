@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Course Feedback Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #f7f8fa, #dfe9f3);
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            background: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        fieldset {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #555;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        input[type="submit"], input[type="reset"] {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        input[type="reset"] {
+            background: #f44336;
+        }
+
+        input[type="submit"]:hover {
+            background: #45a049;
+        }
+
+        input[type="reset"]:hover {
+            background: #d73528;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Course / Training Feedback Form</h1>
+
+    <form action="/submit-feedback" method="post" autocomplete="on">
+
+        <fieldset>
+            <legend>Participant Information</legend>
+
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" placeholder="123-456-7890">
+
+            <label for="course">Course / Training Name:</label>
+            <input type="text" id="course" name="course" placeholder="Enter course name" required>
+
+            <label for="date">Date Attended:</label>
+            <input type="date" id="date" name="date" required>
+        </fieldset>
+
+        <fieldset>
+            <legend>Feedback</legend>
+
+            <label>Overall Satisfaction:</label><br>
+            <input type="radio" id="excellent" name="satisfaction" value="Excellent" required>
+            <label for="excellent">Excellent</label>
+
+            <input type="radio" id="good" name="satisfaction" value="Good">
+            <label for="good">Good</label>
+
+            <input type="radio" id="average" name="satisfaction" value="Average">
+            <label for="average">Average</label>
+
+            <input type="radio" id="poor" name="satisfaction" value="Poor">
+            <label for="poor">Poor</label><br><br>
+
+            <label>Topics Covered:</label><br>
+            <input type="checkbox" name="topics" value="Practical Examples"> Practical Examples
+            <input type="checkbox" name="topics" value="Theory"> Theory
+            <input type="checkbox" name="topics" value="Hands-on Practice"> Hands-on Practice
+            <input type="checkbox" name="topics" value="Q&A Sessions"> Q&A Sessions<br><br>
+
+            <label for="rating">Rate the Trainer (1 - 5):</label>
+            <input type="number" id="rating" name="rating" min="1" max="5">
+
+            <label for="comments">Additional Comments:</label>
+            <textarea id="comments" name="comments" rows="4" placeholder="Share your thoughts..."></textarea>
+        </fieldset>
+
+        <fieldset>
+            <legend>Suggestions</legend>
+
+            <label for="improve">How can we improve?</label>
+            <textarea id="improve" name="improve" rows="4" placeholder="Your suggestions..."></textarea>
+        </fieldset>
+
+        <input type="submit" value="Submit Feedback">
+        <input type="reset" value="Clear Form">
+
+    </form>
+
+</body>
+
+</html>
